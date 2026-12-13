@@ -1,0 +1,15 @@
+diff --git a/dist/models/silero.js b/dist/models/silero.js
+index 3190730127757eac7a198742cc859343ab3ce480..d9fb049004e693e418fd3ecf34cb09ec98371d1a 100644
+--- a/dist/models/silero.js
++++ b/dist/models/silero.js
+@@ -41,7 +41,9 @@ class Silero {
+             const inputs = {
+                 input: t,
+                 state: this._state,
+-                sr: this._sr,
++                // A fresh tensor per run: in ONNX Runtime's proxy (worker) mode,
++                // input buffers are transferred to the worker and cannot be reused.
++                sr: new this.ortInstance.Tensor("int64", [16000n]),
+             };
+             const out = await this._session.run(inputs);
+             if (!out["stateN"]) {

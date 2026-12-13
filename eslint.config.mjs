@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // VAD model and ONNX Runtime files copied from their npm packages by
+    // `pnpm sync:vad-assets`.
+    "public/models/**",
+    // Generated from onnxruntime-web by `pnpm sync:vad-assets`.
+    "src/engine/vad/runtime/**",
   ]),
 ]);
 

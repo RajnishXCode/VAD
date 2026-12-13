@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync:vad-assets": "node scripts/sync-vad-assets.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs"
   },
   "dependencies": {
+    "@ricky0123/vad-web": "^0.0.31",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
